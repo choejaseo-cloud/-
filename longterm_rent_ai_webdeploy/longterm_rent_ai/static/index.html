@@ -1,0 +1,74 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>장기렌트 AI 심사·영업 매니저</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#1d2633;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1150px;margin:28px auto;padding:0 16px}h1{font-size:27px;margin:0 0 6px}.muted{color:#667085;font-size:13px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel,.card{background:#fff;border:1px solid #e2e7ef;border-radius:14px;padding:17px;margin:14px 0}.panel h2{font-size:18px;margin:0 0 14px}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;font-weight:650;color:#465164}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #ccd4df;border-radius:8px;font:inherit;background:white}.field textarea{min-height:70px}.full{grid-column:1/-1}button{border:0;background:#245edb;color:#fff;padding:11px 16px;border-radius:9px;font-weight:700;cursor:pointer}button.secondary{background:#e9eef8;color:#24416e}button:disabled{opacity:.5}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.status{font-size:13px;color:#667085;margin:9px 0}.result{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#eef2f7;font-size:12px;margin:2px}.warning{background:#fff7e8;border-color:#f0d49a}.result h3{margin-bottom:5px}.finance{border:1px solid #e4e8ef;padding:12px;border-radius:10px;margin:9px 0}.finance strong{display:block}.small{font-size:12px;color:#6b7280}.hidden{display:none}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{background:#e8edf5;color:#29384f}.nav button.active{background:#245edb;color:white}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.fieldgrid{grid-template-columns:1fr}.wrap{margin:16px auto}}
+</style></head><body><main class="wrap">
+<h1>장기렌트 AI 심사·영업 매니저</h1><p class="muted">고객 유형 전체 지원 · 금융사별 사전 적합성 분석 · 승인 가능성 중심 · 무료 로컬 실행</p>
+<div class="nav"><button class="active" onclick="tab('analysis',this)">고객 분석</button><button onclick="tab('cases',this)">승인 사례 관리</button><button onclick="tab('guide',this)">금융사 자료·운영 안내</button></div>
+<section id="analysis">
+<div class="layout">
+<div class="panel"><h2>1. 고객 기본정보</h2><div class="fieldgrid">
+<div class="field"><label>고객 유형</label><select id="customer_type"><option>직장인</option><option>개인사업자</option><option>법인</option><option>프리랜서</option><option>기타</option></select></div>
+<div class="field"><label>직업 / 직장 형태</label><input id="occupation" placeholder="예: 정규직, 대표자, 프리랜서"></div>
+<div class="field"><label>업종</label><input id="industry" placeholder="예: 음식점, IT, 제조업"></div>
+<div class="field"><label>재직기간</label><input id="employment_years" placeholder="예: 4년"></div>
+<div class="field"><label>사업기간</label><input id="business_years" placeholder="예: 3년"></div>
+<div class="field"><label>소득 구간</label><select id="income_band"><option value="">선택</option><option>월 200만원 미만</option><option>월 200~300만원</option><option>월 300~500만원</option><option>월 500~700만원</option><option>월 700만원 이상</option><option>확인 불가</option></select></div>
+<div class="field"><label>소득 증빙</label><select id="income_proof"><option value="">선택</option><option>가능</option><option>일부 가능</option><option>어려움</option><option>미확인</option></select></div>
+<div class="field"><label>신용 상태 (고객 자가 제공 구간)</label><select id="credit_band"><option value="">미확인</option><option>양호</option><option>보통</option><option>낮음</option><option>매우 낮음</option><option>확인 거부</option></select></div>
+<div class="field"><label>연체 관련 확인</label><select id="delinquency"><option value="">미확인</option><option>현재 연체 없음(고객 확인)</option><option>과거 연체 있음(해소)</option><option>현재 연체 있음(고객 확인)</option><option>확인 거부</option></select></div>
+<div class="field"><label>기존 채무 상황</label><select id="debt_status"><option value="">미확인</option><option>부담 낮음</option><option>보통</option><option>부담 높음</option><option>확인 불가</option></select></div>
+<div class="field"><label>채무조정 관련 (선택)</label><select id="restructuring"><option value="">미확인/미응답</option><option>해당 없음(고객 확인)</option><option>진행 중</option><option>완료</option><option>개인회생·파산 면책 등 이력 있음</option></select></div>
+<div class="field full"><label>추가 참고사항 (민감정보·식별정보 제외)</label><textarea id="notes" placeholder="고객이 직접 제공한 계약 관련 사항만 입력"></textarea></div>
+</div></div>
+<div class="panel"><h2>2. 계약 희망조건</h2><div class="fieldgrid">
+<div class="field"><label>희망 차량</label><input id="vehicle" placeholder="예: 쏘렌토 하이브리드"></div>
+<div class="field"><label>차량가격</label><input id="vehicle_price" placeholder="예: 4,500만원"></div>
+<div class="field"><label>월 예산</label><input id="budget" placeholder="예: 월 70만원"></div>
+<div class="field"><label>계약기간</label><select id="term"><option>36개월</option><option selected>48개월</option><option>60개월</option></select></div>
+<div class="field"><label>보증금 가능액</label><input id="deposit" placeholder="예: 10% 또는 0원"></div>
+<div class="field"><label>선납금 가능액</label><input id="prepayment" placeholder="예: 없음 / 300만원"></div>
+<div class="field"><label>연간 주행거리</label><select id="annual_km"><option>1만km</option><option selected>2만km</option><option>3만km</option><option>4만km 이상</option></select></div>
+<div class="field"><label>운전자 연령</label><input id="driver_age" placeholder="예: 만 30세"></div>
+</div><div class="actions"><button id="analyze">AI 심사 분석 시작</button><button class="secondary" onclick="clearForm()">초기화</button></div><div id="status" class="status">서버 연결 확인 중…</div>
+<p class="small">입력 정보는 분석을 위해 Google Gemini API로 전송됩니다. 실제 고객의 이름·연락처·주민등록번호·계좌번호·신분증·정확한 신용점수 등 식별정보나 민감정보는 입력하지 마세요.</p></div></div>
+<div id="output" class="panel hidden"><h2>3. 분석 결과</h2><div id="result" class="result"></div></div>
+</section>
+<section id="cases" class="hidden"><div class="panel"><h2>실제 심사사례 기록</h2><p class="muted">본인이 적법하게 확보한 사례만 익명으로 입력하세요. 공개 인터넷 사례는 출처 URL·확인일을 기록하고 사실 확인 전에는 승인 데이터로 취급하지 않습니다.</p>
+<div class="fieldgrid">
+<div class="field"><label>고객 유형</label><select id="c_type"><option>직장인</option><option>개인사업자</option><option>법인</option><option>프리랜서</option><option>기타</option></select></div>
+<div class="field"><label>금융사</label><select id="c_finance"><option>하나캐피탈</option><option>KB캐피탈</option><option>현대캐피탈</option><option>롯데렌터카</option><option>JB우리캐피탈</option><option>무심사 상품</option></select></div>
+<div class="field"><label>결과</label><select id="c_result"><option>승인</option><option>조건부 승인</option><option>부결</option><option>심사 취소</option><option>미확인</option></select></div>
+<div class="field"><label>신용 구간</label><input id="c_credit" placeholder="예: 보통 / 고객 자가 제공"></div>
+<div class="field"><label>직업</label><input id="c_occupation"></div>
+<div class="field"><label>소득증빙</label><input id="c_proof" placeholder="예: 가능"></div>
+<div class="field"><label>사업기간</label><input id="c_years"></div>
+<div class="field"><label>차량가격</label><input id="c_price"></div>
+<div class="field"><label>보증금</label><input id="c_deposit"></div>
+<div class="field"><label>심사일</label><input id="c_date" type="date"></div>
+<div class="field full"><label>조건·추가 서류·결과 메모</label><textarea id="c_conditions"></textarea></div>
+<div class="field full"><label>출처 / 담당자 확인 메모 (URL 포함 가능)</label><input id="c_source"></div>
+</div><div class="actions"><button onclick="saveCase()">사례 저장</button><button class="secondary" onclick="loadCases()">저장 사례 새로고침</button></div><div id="caseStatus" class="status"></div><div id="caseList"></div></div></section>
+<section id="guide" class="hidden"><div class="panel"><h2>금융사 공식 확인 채널</h2><p class="muted">이 버전은 인터넷 자료를 자동 수집하거나 실시간 크롤링하지 않습니다. 공식 홈페이지를 열어 상품설명서·취급대상·계약조건을 확인하고, 확인한 내용을 사례·자료 관리에 반영하는 구조입니다. 공개 홈페이지에 내부 승인율이나 심사 커트라인이 공개되어 있다고 가정하지 않습니다.</p><div id="financeLinks"></div><div class="card warning"><strong>중요한 운영 원칙</strong><p>공개자료는 상품 자격·차량·기간·보증금 등 공개된 항목 확인에 사용합니다. 비공개 심사모형, 내부 점수, 승인율을 추정하지 않습니다. 인터넷 후기·커뮤니티 사례는 표본 편향과 날짜 문제 때문에 공식 기준과 분리합니다.</p><p>실제 승인 가능성 통계는 본인이 적법하게 확보한 익명화 사례를 충분히 축적하고, 고객유형·시점·조건별로 검증한 뒤에만 산출합니다.</p></div><h3>실행 모델 설정</h3><p id="modelInfo" class="muted"></p></div></section>
+</main>
+<script>
+let config={};
+function tab(id,btn){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(id==='cases')loadCases()}
+async function init(){try{let h=await (await fetch('/api/health')).json();let c=await (await fetch('/api/config')).json();config=c;
+document.getElementById('status').textContent=h.ok?'클라우드 AI 연결 준비 완료 · '+h.model:(h.error||'AI 연결 설정 필요');
+document.getElementById('financeLinks').innerHTML=c.finances.map(f=>`<div class="finance"><strong>${f.name}</strong><span class="pill">${f.status}</span><p class="small">${f.note}</p><a href="${f.official}" target="_blank" rel="noopener">공식 홈페이지 열기 ↗</a></div>`).join('');
+document.getElementById('modelInfo').textContent='제공자: '+c.provider+' / 분석·검토·최종통합에 동일 Gemini 모델을 역할별 프롬프트로 사용합니다. 독립된 서로 다른 AI 회사의 교차검증은 아닙니다.';
+}catch(e){document.getElementById('status').textContent='서버 연결 실패'}}
+const ids=['customer_type','occupation','industry','employment_years','business_years','income_band','income_proof','credit_band','delinquency','debt_status','restructuring','vehicle','vehicle_price','budget','term','deposit','prepayment','annual_km','driver_age','notes'];
+document.getElementById('analyze').onclick=async()=>{let body={};ids.forEach(id=>body[id]=document.getElementById(id).value);let b=document.getElementById('analyze');b.disabled=true;document.getElementById('status').textContent='클라우드 AI가 분석·비판 검토·최종 통합 중입니다…';try{let r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let d=await r.json();if(!r.ok)throw Error(d.detail||'분석 실패');document.getElementById('output').classList.remove('hidden');document.getElementById('result').innerHTML=render(d.analysis);document.getElementById('status').textContent='분석 완료 · 누적 사례 '+d.case_count+'건';}catch(e){document.getElementById('status').textContent='오류: '+e.message}finally{b.disabled=false}};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(o){if(!o||typeof o!=='object')return `<pre>${esc(o)}</pre>`;let out='';const section=(title,val)=>{if(val===undefined)return;out+=`<h3>${esc(title)}</h3>`+(Array.isArray(val)?'<ul>'+val.map(x=>`<li>${esc(typeof x==='object'?JSON.stringify(x):x)}</li>`).join('')+'</ul>':`<p>${esc(typeof val==='object'?JSON.stringify(val,null,2):val)}</p>`)}
+section('고객 유형 분석',o.customer_profile);section('추가로 필요한 정보',o.missing_information);section('주요 위험요소',o.risk_factors?.map(x=>`${x.item}: ${x.impact} (신뢰도: ${x.confidence})`));
+if(o.finance_assessment){out+='<h3>금융사별 사전 적합성</h3>';o.finance_assessment.forEach(f=>out+=`<div class="finance"><strong>${esc(f.finance)} · ${esc(f.approval_view)}</strong><span class="pill">${esc(f.fit)}</span><p>${esc(f.basis)}</p><p class="small">미확인: ${esc(f.unknowns)}<br>다음 확인: ${esc(f.next_check)}</p></div>`)}
+section('무심사·캐피탈 진행 방향',o.route_comparison);section('우선 확인 순서 및 근거',o.approval_priority);section('차량·계약조건 비교',o.conditions_to_compare);section('대체 차량',o.vehicle_alternatives);section('고객 상담 멘트',o.sales_talk);section('다음 영업 행동',o.sales_next_steps);section('한계 및 주의사항',o.limitations);if(o.raw_final)section('모델 원문',o.raw_final);return out}
+async function saveCase(){let obj={customer_type:v('c_type'),finance:v('c_finance'),result:v('c_result'),credit_band:v('c_credit'),occupation:v('c_occupation'),income_proof:v('c_proof'),business_years:v('c_years'),vehicle_price:v('c_price'),deposit:v('c_deposit'),date:v('c_date'),conditions:v('c_conditions'),source_note:v('c_source'),recorded_at:new Date().toISOString()};let rows=JSON.parse(localStorage.getItem('rentAiCases')||'[]');rows.push(obj);localStorage.setItem('rentAiCases',JSON.stringify(rows));document.getElementById('caseStatus').textContent='이 브라우저에 저장 완료 · 총 '+rows.length+'건';loadCases()}
+function v(id){return document.getElementById(id).value}
+async function loadCases(){let rows=JSON.parse(localStorage.getItem('rentAiCases')||'[]');document.getElementById('caseList').innerHTML=`<h3>저장된 사례 ${rows.length}건</h3>`+rows.slice().reverse().slice(0,30).map(x=>`<div class="finance"><strong>${esc(x.finance)} · ${esc(x.result)} · ${esc(x.customer_type)}</strong><p class="small">날짜: ${esc(x.date)} / 신용: ${esc(x.credit_band)} / 차량가격: ${esc(x.vehicle_price)} / 보증금: ${esc(x.deposit)}</p><p>${esc(x.conditions)}</p><p class="small">출처: ${esc(x.source_note)}</p></div>`).join('')}
+function clearForm(){ids.forEach(id=>{let e=document.getElementById(id);if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});document.getElementById('output').classList.add('hidden')}
+init();
+</script></body></html>
