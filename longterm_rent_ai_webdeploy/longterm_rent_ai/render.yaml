@@ -3,10 +3,13 @@ services:
     name: longterm-rent-ai-private
     runtime: python
     plan: free
+    rootDir: longterm_rent_ai_webdeploy/longterm_rent_ai
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
       - key: APP_USERNAME
         sync: false
       - key: APP_PASSWORD
